@@ -44,7 +44,7 @@ export function CartDrawer({
       role="dialog"
       aria-modal="true"
       aria-label="Carrinho e Comanda do Pedido"
-      className="fixed inset-0 z-50 flex justify-end bg-[#231913]/65 backdrop-blur-xs"
+      className="anim-fade-in fixed inset-0 z-50 flex justify-end bg-[#231913]/65 backdrop-blur-xs"
     >
       {/* Área de clique externa para fechar o carrinho e voltar ao cardápio */}
       <div
@@ -56,7 +56,7 @@ export function CartDrawer({
       {/* Painel dedicado do carrinho (lateral no desktop, tela cheia/gaveta no celular) */}
       <aside
         aria-label="Área exclusiva da comanda do pedido"
-        className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-[#C6AF95] bg-[#F6EFE6] shadow-2xl"
+        className="anim-drawer-in relative z-10 flex h-full w-full max-w-xl flex-col border-l border-[#C6AF95] bg-[#F6EFE6] shadow-2xl"
       >
         {/* Barra superior da área do carrinho */}
         <div className="flex items-center justify-between gap-3 border-b border-[#D8C7B4] bg-[#EFE3D3] px-4 py-4 sm:px-6">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { Search, ShoppingBag, X } from "lucide-react";
 import { formatCurrency } from "@/lib/currency";
 import type { CategoryId, DietaryTag, MenuCategory } from "@/types/menu";
@@ -39,6 +40,33 @@ export function CategoryNav({
   totalCartAmount,
   onOpenCart,
 }: CategoryNavProps) {
+  // Indicador que desliza até a categoria ativa: só transform (translateX + scaleX de uma barra de 1px)
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current;
+    const bar = barRef.current;
+    if (!tabs || !bar) return;
+    const place = () => {
+      const active = tabs.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (!active) return;
+      const first = !bar.style.transform;
+      if (first) bar.style.transition = "none"; // primeira posição sem deslizar
+      bar.style.transform = `translateX(${active.offsetLeft}px) scaleX(${active.offsetWidth})`;
+      if (first) {
+        void bar.offsetWidth;
+        bar.style.transition = "";
+        bar.style.opacity = "1";
+      }
+    };
+    place();
+    if (typeof ResizeObserver === "undefined") return;
+    // larguras mudam quando a fonte carrega ou a tela muda
+    const ro = new ResizeObserver(place);
+    tabs.querySelectorAll("button").forEach((b) => ro.observe(b));
+    return () => ro.disconnect();
+  }, [activeCategory]);
+
   const hasActiveFilters =
     activeCategory !== "all" ||
     searchQuery.trim() !== "" ||
@@ -131,7 +159,15 @@ export function CategoryNav({
           aria-label="Categorias do cardápio"
           className="mt-3 flex items-center justify-between gap-3 border-t border-[#E5D7C6] pt-2.5"
         >
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div
+            ref={tabsRef}
+            className="relative flex items-center gap-2 overflow-x-auto pb-1"
+          >
+            <span
+              ref={barRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-px origin-left rounded-full bg-[#9E3B1E] opacity-0 transition-transform duration-300 ease-out"
+            />
             <button
               type="button"
               onClick={() => onSelectCategory("all")}

@@ -25,6 +25,7 @@ import {
   restaurantConfig,
 } from "@/config/restaurant";
 import { calculateCartSummary } from "@/lib/cart";
+import { CountCurrency } from "@/components/CountCurrency";
 import { formatCurrency } from "@/lib/currency";
 import {
   formatPhoneInput,
@@ -255,12 +256,13 @@ export function OrderPanel({
           aria-label="Itens adicionados ao pedido"
           className="my-4 divide-y divide-[#E5D7C6] border-b border-[#D8C7B4]"
         >
-          {items.map(({ item, quantity }) => {
+          {items.map(({ item, quantity }, index) => {
             const lineSubtotal = Number((item.price * quantity).toFixed(2));
             return (
               <li
                 key={item.id}
-                className="flex items-start justify-between gap-3 py-3"
+                className="anim-item-in flex items-start justify-between gap-3 py-3"
+                style={{ animationDelay: `${120 + Math.min(index, 8) * 40}ms` }}
               >
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-sm font-semibold leading-snug text-[#231913]">
@@ -421,7 +423,7 @@ export function OrderPanel({
               data-testid={`${idPrefix}-total-value`}
               className="font-display tabular-nums text-lg text-[#9E3B1E]"
             >
-              {formatCurrency(summary.total)}
+              <CountCurrency value={summary.total} />
             </span>
           </div>
         </div>
