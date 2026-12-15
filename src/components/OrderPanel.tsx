@@ -25,6 +25,7 @@ import {
   restaurantConfig,
 } from "@/config/restaurant";
 import { calculateCartSummary } from "@/lib/cart";
+import { CountCurrency } from "@/components/CountCurrency";
 import { formatCurrency } from "@/lib/currency";
 import {
   formatPhoneInput,
@@ -422,7 +423,7 @@ export function OrderPanel({
               data-testid={`${idPrefix}-total-value`}
               className="font-display tabular-nums text-lg text-[#9E3B1E]"
             >
-              {formatCurrency(summary.total)}
+              <CountCurrency value={summary.total} />
             </span>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SearchX, ShoppingBag } from "lucide-react";
 import { CartDrawer } from "@/components/CartDrawer";
 import { CategoryNav } from "@/components/CategoryNav";
+import { CountCurrency } from "@/components/CountCurrency";
 import { Header } from "@/components/Header";
 import { MenuCard } from "@/components/MenuCard";
 import { menuCategories, menuItems } from "@/config/menu";
@@ -20,7 +21,6 @@ import {
   saveCustomerFormToSession,
   updateCartItemQuantity,
 } from "@/lib/cart";
-import { formatCurrency } from "@/lib/currency";
 import type {
   CartItem,
   CategoryId,
@@ -279,7 +279,7 @@ export function MenuExperience() {
                   } na comanda`}
             </p>
             <p className="font-display tabular-nums text-lg font-bold text-[#FAF5EE]">
-              Total: {formatCurrency(summary.total)}
+              Total: <CountCurrency value={summary.total} />
             </p>
           </div>
 
