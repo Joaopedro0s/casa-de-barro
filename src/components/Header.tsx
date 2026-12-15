@@ -127,13 +127,20 @@ export function Header({ totalItems, totalAmount, onOpenCart }: HeaderProps) {
               className="group flex items-center justify-between gap-3.5 rounded-2xl border border-[#9E3B1E] bg-[#231913] px-4 py-3 text-left text-[#FAF5EE] transition-colors hover:bg-[#36261D] sm:justify-start"
             >
               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#9E3B1E] text-[#FAF5EE] transition-colors group-hover:bg-[#B44626]">
-                <ShoppingBag className="h-5 w-5" strokeWidth={1.75} />
+                {/* key: o ícone remonta a cada mudança e o pulso roda de novo */}
+                <ShoppingBag
+                  key={totalItems}
+                  className={`h-5 w-5 ${totalItems > 0 ? "anim-cart-pulse" : ""}`}
+                  strokeWidth={1.75}
+                />
                 <span
                   data-testid="header-cart-count"
                   aria-live="polite"
-                  className="tabular-nums absolute -top-1.5 -right-1.5 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full border border-[#231913] bg-[#E5A965] px-1 text-[11px] font-bold text-[#231913]"
+                  className="tabular-nums absolute -top-1.5 -right-1.5 flex h-5 min-w-[1.25rem] items-center justify-center overflow-hidden rounded-full border border-[#231913] bg-[#E5A965] px-1 text-[11px] font-bold text-[#231913]"
                 >
-                  {totalItems}
+                  <span key={totalItems} className="anim-roll">
+                    {totalItems}
+                  </span>
                 </span>
               </div>
 

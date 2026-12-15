@@ -113,7 +113,7 @@ export function MenuCard({
             type="button"
             onClick={() => onAdd(item)}
             aria-label={`Adicionar ${item.name} ao pedido`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#9E3B1E] px-4 py-2.5 text-sm font-semibold text-[#FAF5EE] transition-colors hover:bg-[#7E2C14] active:bg-[#66220E]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#9E3B1E] px-4 py-2.5 text-sm font-semibold text-[#FAF5EE] transition hover:bg-[#7E2C14] active:scale-95 active:bg-[#66220E]"
           >
             <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             Adicionar
@@ -122,7 +122,7 @@ export function MenuCard({
           <div
             role="group"
             aria-label={`Quantidade de ${item.name}`}
-            className="inline-flex items-center rounded-xl border border-[#9E3B1E] bg-[#FAF5EE] p-1"
+            className="anim-pop inline-flex items-center rounded-xl border border-[#9E3B1E] bg-[#FAF5EE] p-1"
           >
             <button
               type="button"
