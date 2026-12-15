@@ -181,7 +181,8 @@ export function MenuExperience() {
 
       {/* Área Principal Exclusiva para o Cardápio (sem competição com a comanda) */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 pb-28 sm:px-6 lg:px-8 lg:pb-24">
-        <div className="space-y-12">
+        {/* key: trocar de categoria remonta os cartões e a cascata de entrada roda de novo */}
+        <div key={activeCategory} className="space-y-12">
           {visibleCategories.length === 0 ? (
             <div
               role="status"
@@ -241,14 +242,19 @@ export function MenuExperience() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((item) => (
-                    <MenuCard
+                  {items.map((item, index) => (
+                    <div
                       key={item.id}
-                      item={item}
-                      quantityInCart={quantityById.get(item.id) ?? 0}
-                      onAdd={handleAddItem}
-                      onUpdateQuantity={handleUpdateQuantity}
-                    />
+                      className="anim-card-in grid"
+                      style={{ animationDelay: `${Math.min(index, 9) * 40}ms` }}
+                    >
+                      <MenuCard
+                        item={item}
+                        quantityInCart={quantityById.get(item.id) ?? 0}
+                        onAdd={handleAddItem}
+                        onUpdateQuantity={handleUpdateQuantity}
+                      />
+                    </div>
                   ))}
                 </div>
               </section>

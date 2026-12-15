@@ -97,6 +97,7 @@ body {
 .anim-drawer-in { animation: drawer-in 380ms cubic-bezier(0.22, 1, 0.36, 1); }
 .anim-fade-in { animation: fade-in 200ms ease-out; }
 .anim-item-in { animation: item-in 260ms ease-out both; }
+.anim-card-in { animation: item-in 320ms ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
