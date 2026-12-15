@@ -82,7 +82,14 @@ export function DishIllustration({
             alt={imageAlt || name}
             decoding="async"
             onError={() => setHasError(true)}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            // data-loaded tira o desfoque (globals.css); o ref cobre a foto que carregou antes da hidratação
+            onLoad={(e) => {
+              e.currentTarget.dataset.loaded = "";
+            }}
+            ref={(img) => {
+              if (img?.complete && img.naturalWidth > 0) img.dataset.loaded = "";
+            }}
+            className="dish-photo h-full w-full object-cover"
           />
           <div
             aria-hidden="true"
